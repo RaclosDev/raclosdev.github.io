@@ -17,6 +17,10 @@ python -m http.server 5185 --bind 127.0.0.1
 - `404.html`, `robots.txt` y `sitemap.xml`: página de ruta inexistente e indicaciones para buscadores. Los datos estructurados (`Person`) van en `index.html`.
 - `assets/screens`: capturas en WebP de las interfaces reales con la sesión iniciada. Móvil a 430 × 932 px con densidad 3 (1290 × 2796) y Portfolio Tracker en escritorio a 1440 × 900 px con densidad 2 (2880 × 1800). PorrApp muestra una liga real desde una copia local de la base de datos, con avatares ilustrados en lugar de las fotos de los participantes; Ascension, LoopDeck y Portfolio Tracker usan datos de ejemplo. Portfolio Tracker no ofrece acceso público a su cuenta.
 
+## Iconos de las apps
+
+Los iconos de `assets/icons` no se cambian a mano. El flujo `Sincronizar iconos` se ejecuta cada día (y a demanda desde la pestaña Actions): lee el `apple-touch-icon` que declara la demo de cada app, lo reduce a 112 px en WebP y lo publica solo si ha cambiado. `assets/icons/sources.json` guarda de dónde salió cada uno. Para probarlo en local: `npm install --no-save sharp` y `node scripts/sync-icons.mjs`.
+
 ## Actualizar las capturas
 
 Los scripts y datos para reproducir las pantallas están en `docs/screenshots` de cada aplicación. Las portadas compartidas del perfil y los README se generan en [RaclosDev/scripts](https://github.com/RaclosDev/RaclosDev/tree/main/scripts).

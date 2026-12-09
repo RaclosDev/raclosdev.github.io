@@ -1,0 +1,18 @@
+{
+  "ascension": {
+    "url": "https://ascension.raclos.es/apple-touch-icon.png",
+    "sha256": "3b089dfd27e9cec36498cff40ef20b376a02418847c25cf633415b36624f3a06"
+  },
+  "loopdeck": {
+    "url": "https://loopdeck.raclos.es/apple-touch-icon-deck.png",
+    "sha256": "fd23c5687a98f973617d6b4341e6a50b1536e16d480c7958ceb90b8f903a9766"
+  },
+  "porrapp": {
+    "url": "https://porrapp.app/apple-touch-icon-dark.png",
+    "sha256": "efbee9cf5296de9e59c1030b01ba3f1718182bede9a08b9114c6ca4e099e01bc"
+  },
+  "portfolio": {
+    "url": "https://cartera.raclos.es/apple-touch-icon.png",
+    "sha256": "ed788f491b037ac67b9e90dc9f7585f482901d85d0742ae8806cef36c72188b6"
+  }
+}
