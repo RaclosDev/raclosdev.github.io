@@ -6,7 +6,7 @@ Portfolio publicado en [portfolio.raclos.es](https://portfolio.raclos.es/). Pres
 
 Es una sola página estática, sin compilación ni dependencias. El HTML trae los metadatos, los datos estructurados (`Person`) y un resumen para quien no ejecuta JavaScript; el resto lo pinta JavaScript al cargar.
 
-- `index.html`: metadatos, estilos comunes (dispositivo de la demo, avisos de carga) y arranque.
+- `index.html`: metadatos, estilos comunes (dispositivo de la demo, avisos de carga) y arranque. Los scripts llevan `?v=AAAAMMDD`: súbelo al cambiar `site.js` o `baraja.js`, porque el servidor no manda cabeceras de caché y el navegador seguiría usando la versión anterior.
 - `site.js`: datos del perfil y de los proyectos (`D`), marcado compartido, panel «Sobre mí», selección de proyecto (clic, ↑/↓, Re Pág/Av Pág) y carga de las demos.
 - `baraja.js`: el diseño de la portada, con las fichas apiladas que se barajan al cambiar de proyecto.
 - `404.html`: página de ruta inexistente, autónoma.
