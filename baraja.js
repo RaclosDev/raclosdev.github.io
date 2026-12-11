@@ -36,7 +36,12 @@ LAB.add({
     transform:translate(calc(var(--r)*var(--x)),calc(var(--r)*var(--o)*-1));z-index:calc(4 - var(--r));filter:brightness(calc(1 - var(--r)*.1));box-shadow:0 -8px 22px -10px #000c;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .5s}
   .cd:not(.on):hover{filter:brightness(1)}
   .tb{flex:none;height:var(--o);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;white-space:nowrap}
-  .tb img{width:20px;height:20px;border-radius:5px;flex:none}.tb span{font-weight:400;opacity:.75}
+  .tb span{font-weight:400;opacity:.75}
+  .tx{container-type:inline-size;--ic:clamp(52px,10vh - 8px,100px);--h2:clamp(30px,4.2vh + 1.5vw,64px)}
+  .bh{display:flex;align-items:center;gap:clamp(10px,1.2vw,18px)}.bh img{flex:none;width:var(--ic);height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 6px 16px -8px #1b1a1799}
+  .bh h2{min-width:0;white-space:nowrap;font-size:min(var(--h2),(var(--tw,100cqi) - var(--ic) - 18px) / 7.8)}
+  @media (max-height:780px){&.wide .tx{gap:7px;--tw:82cqi}&.wide .ft{gap:3px}}
+  @media (min-height:950px){.tx{gap:clamp(14px,1.9vh,28px);--ic:clamp(100px,10vh,144px);--h2:clamp(64px,5vh + 1.6vw,120px)}.ds{font-size:clamp(18px,1.7vh,24px)}.ft{font-size:clamp(17px,1.6vh,22px);gap:clamp(12px,1.1vh,16px)}.st{font-size:clamp(13px,1.2vh,16px);gap:7px}.bt{font-size:clamp(15px,1.4vh,19px)}}
   .tb .pg{margin-left:auto;padding:.3em .7em;border-radius:999px;background:#1b1a17;color:#f4eddd;opacity:1;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;display:none}.on .tb .pg{display:block;margin-right:max(0px,calc(var(--fw) - 10px))}
   .pile{--o:clamp(34px,5.4vh,42px)}
   .cd:not(.on) .tx{pointer-events:none;visibility:hidden;transition:opacity .25s,visibility 0s .25s}.cd :focus-visible{outline-color:#1b1a17}
@@ -53,7 +58,7 @@ LAB.add({
   .stage{isolation:isolate;transform:translateY(14px) scale(.94)}.stage.on{transform:none}.fr{place-items:start center}
   .stage::before{content:"";position:absolute;inset:14% 10%;z-index:-1;border-radius:50%;background:var(--c);opacity:.35;filter:blur(70px)}`,
   raw: `@property --f3{syntax:"<number>";inherits:true;initial-value:0}@keyframes rise3{from{opacity:0;transform:translateY(10px)}}@keyframes peel3{0%,50%,100%{--f3:0}68%{--f3:2.4}78%{--f3:2.15}88%{--f3:2.15}}`,
-  mob: `.mn,&.wide .mn{flex:1;display:flex;flex-direction:column;gap:10px}.pile{flex:none;height:262px;--o:26px;--x:6px}.mn .deck{flex:1;min-height:0}.cd{padding:0 14px 10px}.tb span{display:none}`,
+  mob: `.mn,&.wide .mn{flex:1;display:flex;flex-direction:column;gap:10px}.pile{flex:none;height:262px;--o:26px;--x:6px}.mn .deck{flex:1;min-height:0}.cd{padding:0 14px 10px}.tb span,.bh img{display:none}.bh h2{font-size:28px;white-space:normal}`,
   on: (root, i, prev) => {
     const pile = root.querySelector(".pile");
     if (!pile || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -94,6 +99,6 @@ LAB.add({
   render: () =>
     head(tabs()) +
     `<main class="mn"><div class="pile">${each((a, i) =>
-      `<article class="cd" data-sl="${i}" data-go="${i}" ${cv(a)}><p class="tb"><img src="${a.icon}" alt=""><b>${a.name}</b><span>${a.cat}</span><span class="pg">${i + 1}/4</span></p><div class="tx" data-go="+" title="Clic para pasar al siguiente proyecto">${info(a)}</div></article>`)}</div>` +
+      `<article class="cd" data-sl="${i}" data-go="${i}" ${cv(a)}><p class="tb"><b>${a.name}</b><span>${a.cat}</span><span class="pg">${i + 1}/4</span></p><div class="tx" data-go="+" title="Clic para pasar al siguiente proyecto">${info(a).replace("<h2>", `<div class="bh"><img src="${a.icon}" alt="" width="112" height="112"><h2>`).replace("</h2>", "</h2></div>")}</div></article>`)}</div>` +
     `<div class="deck">${each((a, i) => demo(a, i))}</div></main>`,
 });
