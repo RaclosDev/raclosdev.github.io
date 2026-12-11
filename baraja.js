@@ -37,7 +37,7 @@ LAB.add({
   .cd:not(.on):hover{filter:brightness(1)}
   .tb{flex:none;height:var(--o);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;white-space:nowrap}
   .tb img{width:20px;height:20px;border-radius:5px;flex:none}.tb span{font-weight:400;opacity:.75}
-  .tb .pg{margin-left:auto;padding:.3em .7em;border-radius:999px;background:#1b1a17;color:#f4eddd;opacity:1;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;display:none}.on .tb .pg{display:block;margin-right:max(0px,calc(var(--fw) - 10px))}
+  .tb .pg{margin-left:auto;padding:.3em .7em;border-radius:999px;background:#1b1a17;color:#f4eddd;opacity:1;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;display:none}.on .tb .pg{display:flex;align-items:center;gap:.5em;margin-right:max(0px,calc(var(--fw) - 10px))}.pg kbd{font:inherit;font-size:11px;opacity:.6;letter-spacing:.05em}
   .pile{--o:clamp(34px,5.4vh,42px)}
   .cd:not(.on) .tx{pointer-events:none;visibility:hidden;transition:opacity .25s,visibility 0s .25s}.cd :focus-visible{outline-color:#1b1a17}
   .pile{--fw:calc(var(--o)*var(--f3)*1.14);--fh:calc(var(--o)*var(--f3));transition:--f3 .4s cubic-bezier(.3,.7,.2,1);animation:peel3 5s cubic-bezier(.4,0,.2,1) 1.2s infinite}
@@ -94,6 +94,6 @@ LAB.add({
   render: () =>
     head(tabs()) +
     `<main class="mn"><div class="pile">${each((a, i) =>
-      `<article class="cd" data-sl="${i}" data-go="${i}" ${cv(a)}><p class="tb"><img src="${a.icon}" alt=""><b>${a.name}</b><span>${a.cat}</span><span class="pg">${i + 1}/4</span></p><div class="tx" data-go="+" title="Clic para pasar al siguiente proyecto">${info(a)}</div></article>`)}</div>` +
+      `<article class="cd" data-sl="${i}" data-go="${i}" ${cv(a)}><p class="tb"><img src="${a.icon}" alt=""><b>${a.name}</b><span>${a.cat}</span><span class="pg" title="Usa ↑ y ↓ para cambiar de proyecto">${i + 1}/4<kbd aria-hidden="true">↑↓</kbd></span></p><div class="tx" data-go="+" title="Clic para pasar al siguiente proyecto">${info(a)}</div></article>`)}</div>` +
     `<div class="deck">${each((a, i) => demo(a, i))}</div></main>`,
 });

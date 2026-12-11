@@ -20,6 +20,17 @@ const D = {
     tagline: "Backend con Java y Spring Boot, de la API al último clic.",
     bio: "Llevo cada producto de principio a fin: modelo de datos, API, pruebas, despliegue y la interfaz en React y TypeScript. Estas cuatro aplicaciones las he diseñado, construido y desplegado yo, y puedes probarlas sin registro.",
     skills: ["Java", "Spring Boot", "PostgreSQL", "React", "TypeScript"],
+    // Experiencia, formación e idiomas: los mismos datos que el CV (assets/CV_Carlos_Sanz_Tomero.pdf).
+    exp: [
+      { role: "Software Engineer", org: "Automatización, trading y proyectos web", when: "mar. 2025 – actualidad",
+        did: "Diseño, construyo y despliego en producción las cuatro apps de esta página, además de automatizaciones con bots concurrentes." },
+      { role: "Backend Engineer", org: "Monty Global Payments", when: "nov. 2022 – mar. 2025",
+        did: "Microservicios RESTful (Java 11/17, Spring Boot, Docker) para migrar la plataforma financiera core de escritorio a web, con mensajería asíncrona en RabbitMQ y datos en PostgreSQL y MongoDB." },
+      { role: "Backend Engineer", org: "Redsys", when: "oct. 2019 – jun. 2021",
+        did: "Simuladores de protocolos de pago y frameworks de pruebas (JUnit, Mockito, Jenkins) para la plataforma de pagos, y homologación con entidades bancarias y redes como Visa y Mastercard." },
+    ],
+    edu: "Grado en Ingeniería Informática · Universidad Complutense de Madrid",
+    langs: "Español nativo · Inglés profesional técnico",
     mail: "raclosdev@gmail.com",
     github: "https://github.com/RaclosDev",
     linkedin: "https://www.linkedin.com/in/carlos-sanz-tomero/",
@@ -30,7 +41,7 @@ const D = {
       id: "portfolio", name: "Portfolio Tracker", cat: "Inversión y cartera", color: "#f0a800", wide: true,
       claim: "De cada operación a la cartera completa.",
       desc: "Acciones, ETF y fondos: tu cartera, en directo.",
-      feats: ["Watchlist con niveles de compra, el PER a cada nivel y avisos en el móvil", "Tu cartera real a partir de tus operaciones: compras, ventas, dividendos, scrip, splits, traspasos…", "Calculadora de la renta con lotes FIFO, compensación de pérdidas y regla antiaplicación", "Exposición real empresa a empresa, desglosando fondos y ETF", "Velas en múltiples temporalidades, indicadores, herramientas de dibujo y tus niveles de compra en el gráfico"],
+      feats: ["Watchlist con niveles de compra, el PER a cada nivel y avisos en el móvil", "Tu cartera real a partir de tus operaciones: compras, ventas, dividendos, scrip, splits, traspasos…", "Cálculo orientativo de la renta con lotes FIFO, compensación de pérdidas y regla antiaplicación", "Exposición real empresa a empresa, desglosando fondos y ETF", "Velas en múltiples temporalidades, indicadores, herramientas de dibujo y tus niveles de compra en el gráfico"],
       stack: ["Java 21", "Spring Boot 4.1", "React 19", "TypeScript", "PostgreSQL"],
       demo: "https://cartera.raclos.es/demo", code: "https://github.com/RaclosDev/portfolio-tracker",
       shots: ["watchlist", "summary", "positions"],
@@ -47,7 +58,7 @@ const D = {
     {
       id: "porrapp", name: "PorrApp", cat: "Ligas con amigos", color: "#12a150",
       claim: "Del pronóstico del domingo a la partida del jueves.",
-      desc: "Porras, torneos, póker y juegos de mesa.",
+      desc: "Porras, torneos, póker y juegos de mesa. Usada en el Mundial 2026.",
       feats: ["Porras de fútbol, NBA, F1, UFC, tenis, LoL y más, con resultados oficiales sincronizados y puntos al momento", "Compite por jornadas, cuadro completo, eliminatorias, superviviente o Grandes Premios", "Ligas de póker con reloj de ciegas, modo TV, recompras, premios, pagos y estadísticas con ROI y rachas", "Torneos propios en liga o eliminatoria, con enlace o QR para seguirlos sin registro", "Resultados y clasificación en directo, y en cuanto empieza cada partido, ves qué ha elegido cada uno"],
       stack: ["Java 21", "Spring Boot 4.1", "React 19", "PostgreSQL", "WebSocket"],
       demo: "https://porrapp.app/demo", code: "https://github.com/RaclosDev/porrApp",
@@ -130,7 +141,18 @@ const std = (l, out) => each((a, i) => slide(a, i, `<div class="tx">${info(a, l)
 const tabs = (fn) =>
   `<nav class="nav" aria-label="Proyectos">${each((a, i) => `<button data-go="${i}" style="--a:${AC[0]};--ai:${AC[1]}">${fn ? fn(a, i) : a.name}</button>`)}</nav>`;
 const head = (x = "") =>
-  `<header class="top"><h1 class="me"><b>${D.me.name}</b><span>${D.me.role} · ${D.me.city}</span></h1>${x}<nav class="ct">${contact()}</nav></header>`;
+  `<header class="top"><h1 class="me"><button class="mb" type="button" aria-expanded="false" aria-controls="about"><b>${D.me.name}</b><span>${D.me.role}<i class="cy"> · ${D.me.city}</i></span><em>Sobre mí ${ico("M7 10l5 5 5-5z")}</em></button></h1>${x}<nav class="ct">${contact()}</nav></header>${about()}<p class="sr" aria-live="polite" data-t="name"></p>`;
+// Panel «Sobre mí»: quién soy, dónde he trabajado y cómo contactar, sin salir de la página.
+const about = () => {
+  const m = D.me;
+  return `<section class="ab" id="about" aria-label="Sobre mí" hidden><div class="abi">
+    <p class="abl">${m.bio}</p>
+    <h3>Experiencia</h3><ol class="abx">${m.exp.map((e) => `<li><p><b>${e.role}</b> · ${e.org}<span>${e.when}</span></p><p>${e.did}</p></li>`).join("")}</ol>
+    <div class="abg"><div><h3>Formación</h3><p>${m.edu}</p></div><div><h3>Idiomas</h3><p>${m.langs}</p></div></div>
+    <h3>Stack</h3><ul class="st">${m.skills.map((k) => `<li>${k}</li>`).join("")}</ul>
+    <p class="abm"><a href="${MAIL}">${m.mail}</a><button type="button" data-copy="${m.mail}">Copiar email</button><a href="${m.cv}" download>Descargar CV</a><a href="${m.linkedin}" ${T}>LinkedIn ↗</a></p>
+  </div></section>`;
+};
 // En localhost las demos de producción no se dejan incrustar (CSP): se usan los servidores locales si están arrancados.
 const HERE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const CAN = matchMedia("(min-width: 760px) and (min-height: 440px)");
@@ -211,7 +233,26 @@ const sel = (root, signal, cb) => {
   root.addEventListener("pointerover", (e) => e.target.closest(".dm.live")?.classList.add("used"), { signal });
   let px = 0, py = 0;
   root.addEventListener("pointerdown", (e) => ((px = e.clientX), (py = e.clientY)), { signal });
+  // Panel «Sobre mí»: se abre con el nombre y se cierra con Escape, con un clic fuera o al volver a pulsarlo.
+  const mb = root.querySelector(".mb");
+  const ab = root.querySelector("#about");
+  const panel = (open) => {
+    if (!mb || !ab || open === !ab.hidden) return;
+    ab.hidden = !open;
+    mb.setAttribute("aria-expanded", open);
+    if (open) ab.querySelector("a, button")?.focus({ preventScroll: true });
+  };
   root.addEventListener("click", (e) => {
+    if (e.target.closest(".mb")) return panel(ab.hidden);
+    const cp = e.target.closest("[data-copy]");
+    if (cp) {
+      navigator.clipboard?.writeText(cp.dataset.copy).then(() => {
+        cp.textContent = "Copiado ✓";
+        setTimeout(() => (cp.textContent = "Copiar email"), 1800);
+      }, () => {});
+      return;
+    }
+    if (ab && !ab.hidden && !e.target.closest("#about")) return panel(false);
     const v = e.target.closest("[data-vw]");
     if (v) return view(root, v.closest(".vw").dataset.app, v.dataset.vw === "lap");
     const md = e.target.closest("[data-md]");
@@ -223,8 +264,11 @@ const sel = (root, signal, cb) => {
     if (g != null) go(g === "+" ? cur + 1 : g === "-" ? cur - 1 : +g);
   }, { signal });
   addEventListener("keydown", (e) => {
-    if (e.key === "ArrowDown") go(cur + 1);
-    if (e.key === "ArrowUp") go(cur - 1);
+    if (e.key === "Escape" && ab && !ab.hidden) return panel(false), mb.focus();
+    // Con el panel abierto o escribiendo en un campo, las flechas no cambian de proyecto.
+    if ((ab && !ab.hidden) || e.target.closest?.("input, textarea, select, [contenteditable]")) return;
+    if (e.key === "ArrowDown" || e.key === "PageDown") e.preventDefault(), go(cur + 1);
+    if (e.key === "ArrowUp" || e.key === "PageUp") e.preventDefault(), go(cur - 1);
   }, { signal });
   go(0);
   // Cuando la demo visible ha cargado, las demás se cargan por detrás, una tras otra: al cambiar de proyecto ya están listas.
@@ -239,6 +283,29 @@ const BASE = `&{height:100dvh;overflow:hidden;position:relative;display:grid;gri
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;min-width:0}
 .me{display:flex;gap:10px;align-items:baseline;font-size:14px;font-weight:400;white-space:nowrap}
 .me span{color:color-mix(in srgb,currentColor 62%,transparent)}
+.mb{all:unset;cursor:pointer;display:flex;gap:10px;align-items:baseline;border-radius:999px;padding:.35em .2em .35em 0}
+.mb em{font-style:normal;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:2px;padding:.3em .55em .3em .8em;border-radius:999px;background:color-mix(in srgb,currentColor 12%,transparent);transition:background .25s}
+.mb em svg{width:16px;height:16px;transition:transform .3s}
+.mb:hover em,.mb[aria-expanded="true"] em{background:var(--c);color:var(--ci)}
+.mb[aria-expanded="true"] em svg{transform:rotate(180deg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ab{position:absolute;z-index:20;top:calc(clamp(14px,2.4vh,26px) + 44px);left:clamp(16px,2.6vw,40px);width:min(620px,calc(100% - 2 * clamp(16px,2.6vw,40px)));max-height:calc(100% - 90px);overflow:auto;border-radius:16px;background:#f4eddd;color:#1b1a17;box-shadow:0 30px 80px -20px #000d,0 0 0 1px #0000001a;animation:abin .35s cubic-bezier(.2,.7,.2,1)}
+.ab[hidden]{display:none}
+@keyframes abin{from{opacity:0;transform:translateY(-8px)}}
+.abi{display:grid;gap:12px;padding:clamp(18px,2.4vh,26px) clamp(18px,2vw,28px)}
+.ab h3{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.6;margin-top:4px}
+.abl{font-size:15.5px;line-height:1.5}
+.abx{display:grid;gap:10px}
+.abx li{display:grid;gap:3px;padding-left:14px;border-left:3px solid var(--c)}
+.abx li p:first-child{display:flex;flex-wrap:wrap;gap:0 .4em;font-size:14.5px}
+.abx li p:first-child span{margin-left:auto;font-size:12.5px;opacity:.65;font-variant-numeric:tabular-nums}
+.abx li p:last-child{font-size:13.5px;line-height:1.45;opacity:.82}
+.abg{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:13.5px}
+.abg h3{margin:0 0 4px}
+.abm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:6px;font-size:13.5px;font-weight:700}
+.abm a,.abm button{padding:.6em 1em;border-radius:999px;text-decoration:none;border:1px solid #1b1a1740;background:none}
+.abm a:first-child{background:var(--c);color:var(--ci);border-color:transparent}
+.abm :focus-visible{outline-color:#1b1a17}
 .ct{display:flex;gap:4px;font-size:13px;font-weight:600;white-space:nowrap}
 .ct a{padding:.55em .9em;border-radius:999px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}.ct svg{width:14px;height:14px;flex:none}
 .ct a:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
@@ -264,7 +331,11 @@ h2{font-size:clamp(30px,4.2vh + 1.5vw,64px);line-height:1;letter-spacing:-.025em
 .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(2px,.8vh,8px);font-size:13.5px;font-weight:700}
 .bt a{padding:.7em 1.15em;border-radius:999px;text-decoration:none;border:1px solid color-mix(in srgb,currentColor 28%,transparent);white-space:nowrap}
 .bt a:first-child{background:var(--c);color:var(--ci);border-color:transparent}
-@media (max-width:1400px){.top:has(.nav) .me span{display:none}}
+.cy{font-style:normal}
+@media (max-width:1560px){.top:has(.nav) .ct a:nth-child(n+3) span{display:none}}
+@media (max-width:1420px){.cy{display:none}}
+@media (max-width:1270px){.top:has(.nav) .me span{display:none}}
+@media (max-width:1320px){.nav button{padding:.55em .7em}.mb em{padding:.3em .45em .3em .65em}.me{gap:6px}.mb{gap:8px}}
 @media (max-width:1320px){.ct a{padding:.5em .6em}}
 @media (max-width:1180px){.top:has(.nav) .ct a:nth-child(n+3) span,.w .st,&.wide .st{display:none}.w h2,&.wide h2{font-size:clamp(24px,3vh + 1vw,44px)}}
 @media (max-height:680px){.w .st,&.wide .st{display:none}}
