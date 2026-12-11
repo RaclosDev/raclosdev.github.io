@@ -22,15 +22,18 @@ const D = {
     skills: ["Java", "Spring Boot", "PostgreSQL", "React", "TypeScript"],
     // Experiencia, formación e idiomas: los mismos datos que el CV (assets/CV_Carlos_Sanz_Tomero.pdf).
     exp: [
-      { role: "Software Engineer", org: "Automatización, trading y proyectos web", when: "mar. 2025 – actualidad",
-        did: "Diseño, construyo y despliego en producción las cuatro apps de esta página, además de automatizaciones con bots concurrentes." },
-      { role: "Backend Engineer", org: "Monty Global Payments", when: "nov. 2022 – mar. 2025",
-        did: "Microservicios RESTful (Java 11/17, Spring Boot, Docker) para migrar la plataforma financiera core de escritorio a web, con mensajería asíncrona en RabbitMQ y datos en PostgreSQL y MongoDB." },
-      { role: "Backend Engineer", org: "Redsys", when: "oct. 2019 – jun. 2021",
-        did: "Simuladores de protocolos de pago y frameworks de pruebas (JUnit, Mockito, Jenkins) para la plataforma de pagos, y homologación con entidades bancarias y redes como Visa y Mastercard." },
+      { role: "Software Engineer", org: "Proyectos propios", when: "mar 2025 – hoy",
+        did: "Las cuatro apps de este portfolio son mías, de la idea a producción.",
+        sub: "También hago automatizaciones con bots: trading algorítmico en mercados de predicción, chatbots de WhatsApp y Telegram y bots de moderación para Discord." },
+      { role: "Backend Engineer", org: "Monty Global Payments", logo: "assets/logos/monty-icono.svg", when: "nov 2022 – mar 2025",
+        did: "Desarrollé microservicios RESTful (Java 11/17, Spring Boot, Docker) para llevar la plataforma financiera core de escritorio a web. Mantuve módulos críticos de contabilidad de clientes y transacciones, con mensajería asíncrona en RabbitMQ y datos en PostgreSQL y MongoDB." },
+      { role: "Backend Engineer", org: "Redsys", logo: "assets/logos/redsys-icono.svg", when: "oct 2019 – jun 2021",
+        did: "Diseñé simuladores automatizados de protocolos de pago para pruebas masivas y frameworks de testing (JUnit, Mockito, Jenkins) que aseguraban la conformidad de la plataforma. Colaboré en la homologación y certificación técnica con bancos y redes de pago como Visa y Mastercard." },
     ],
-    edu: "Grado en Ingeniería Informática · Universidad Complutense de Madrid",
-    langs: "Español nativo · Inglés profesional técnico",
+    photo: "assets/foto.webp",
+    tools: ["Java 21", "Spring Boot", "PostgreSQL", "RabbitMQ", "Docker", "Testcontainers", "React", "TypeScript"],
+    edu: "Ingeniería Informática · Universidad Complutense de Madrid",
+    langs: ["Español · nativo", "Inglés · técnico profesional"],
     mail: "raclosdev@gmail.com",
     github: "https://github.com/RaclosDev",
     linkedin: "https://www.linkedin.com/in/carlos-sanz-tomero/",
@@ -94,7 +97,7 @@ const MAIL = "mailto:" + D.me.mail;
 const btns = (a, l = ["Abrir la demo ↗", "Código", "Arquitectura y decisiones"]) =>
   `<a href="${a.demo}" ${T}>${l[0]}</a><a href="${a.code}" ${T}>${l[1]}</a><a href="${a.arch}" ${T}>${l[2]}</a>`;
 const contact = () =>
-  `<a href="${MAIL}">${ico("M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 4-8 5-8-5V6l8 5 8-5z")}Hablemos</a><a href="${D.me.cv}" download>${ico("M19 9h-4V3H9v6H5l7 7zM5 18v2h14v-2z")}Descargar CV</a><a href="${D.me.github}" ${T} aria-label="GitHub">${ico("M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3")}<span>GitHub</span></a><a href="${D.me.linkedin}" ${T} aria-label="LinkedIn">${ico("M20.4 20.5h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1M7.1 20.5H3.6V9h3.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0")}<span>LinkedIn</span></a>`;
+  `<a href="${MAIL}" data-copy="${D.me.mail}" title="Copiar mi email">${ico("M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 4-8 5-8-5V6l8 5 8-5z")}Hablemos</a><a href="${D.me.cv}" download>${ico("M19 9h-4V3H9v6H5l7 7zM5 18v2h14v-2z")}Descargar CV</a><a href="${D.me.github}" ${T} aria-label="GitHub">${ico("M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3")}<span>GitHub</span></a><a href="${D.me.linkedin}" ${T} aria-label="LinkedIn">${ico("M20.4 20.5h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1M7.1 20.5H3.6V9h3.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0")}<span>LinkedIn</span></a>`;
 const ico = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
 // Un solo color de acento por diseño (accent: [color, tinta]); ya no depende del proyecto.
 let AC = ["#888", "#fff"];
@@ -141,17 +144,29 @@ const std = (l, out) => each((a, i) => slide(a, i, `<div class="tx">${info(a, l)
 const tabs = (fn) =>
   `<nav class="nav" aria-label="Proyectos">${each((a, i) => `<button data-go="${i}" style="--a:${AC[0]};--ai:${AC[1]}">${fn ? fn(a, i) : a.name}</button>`)}</nav>`;
 const head = (x = "") =>
-  `<header class="top"><h1 class="me"><button class="mb" type="button" aria-expanded="false" aria-controls="about"><b>${D.me.name}</b><span>${D.me.role}<i class="cy"> · ${D.me.city}</i></span><em>Sobre mí ${ico("M7 10l5 5 5-5z")}</em></button></h1>${x}<nav class="ct">${contact()}</nav></header>${about()}<p class="sr" aria-live="polite" data-t="name"></p>`;
+  `<header class="top"><h1 class="me"><button class="mb" type="button" aria-haspopup="dialog" aria-controls="about"><b>${D.me.name}</b><span>${D.me.role}<i class="cy"> · ${D.me.city}</i></span><em>Sobre mí ${ico("M7 10l5 5 5-5z")}</em></button></h1>${x}<nav class="ct">${contact()}</nav></header>${about()}<p class="sr" aria-live="polite" data-t="name"></p><p class="toast" role="status" hidden></p>`;
 // Panel «Sobre mí»: quién soy, dónde he trabajado y cómo contactar, sin salir de la página.
 const about = () => {
   const m = D.me;
-  return `<section class="ab" id="about" aria-label="Sobre mí" hidden><div class="abi">
-    <p class="abl">${m.bio}</p>
-    <h3>Experiencia</h3><ol class="abx">${m.exp.map((e) => `<li><p><b>${e.role}</b> · ${e.org}<span>${e.when}</span></p><p>${e.did}</p></li>`).join("")}</ol>
-    <div class="abg"><div><h3>Formación</h3><p>${m.edu}</p></div><div><h3>Idiomas</h3><p>${m.langs}</p></div></div>
-    <h3>Stack</h3><ul class="st">${m.skills.map((k) => `<li>${k}</li>`).join("")}</ul>
-    <p class="abm"><a href="${MAIL}">${m.mail}</a><button type="button" data-copy="${m.mail}">Copiar email</button><a href="${m.cv}" download>Descargar CV</a><a href="${m.linkedin}" ${T}>LinkedIn ↗</a></p>
-  </div></section>`;
+  const [first, ...last] = m.name.split(" ");
+  const org = (e) => `${e.logo ? `<img class="abo" src="${e.logo}" alt="">` : ""}<b>${e.org}</b>`;
+  return `<dialog class="ab" id="about" aria-labelledby="ab-n">
+    <button class="abc" type="button" aria-label="Cerrar">${ico("M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z")}</button>
+    <div class="abp">
+      <div class="abt"><h2 id="ab-n">${[first, ...last].map((w) => `<span>${w}</span>`).join("")}<i class="dt">.</i></h2><img class="abi" src="${m.photo}" alt="Foto de ${m.name}" width="300" height="300"></div>
+      <p class="abr">${m.role} · ${m.city}</p>
+      <p class="abl">Ingeniero backend con Java y Spring Boot. Empecé en el mundo de los pagos, en Redsys y Monty Global Payments, construyendo microservicios, simuladores de protocolos y pruebas para plataformas críticas.</p>
+      <p class="abl">Hoy llevo mis propios productos de principio a fin: modelo de datos, API, pruebas, despliegue y la interfaz. Las cuatro apps de esta página son el resultado, y puedes usarlas aquí mismo.</p>
+      <p class="abm"><a href="${MAIL}" data-copy="${m.mail}">${m.mail}<span>Copiar</span></a><a href="${m.cv}" download>Descargar CV</a><a href="${m.linkedin}" ${T}>LinkedIn ↗</a><a href="${m.github}" ${T}>GitHub ↗</a></p>
+      <h3 class="abk">Con lo que trabajo</h3>
+      <ul class="st">${m.tools.map((k) => `<li>${k}</li>`).join("")}</ul>
+    </div>
+    <div class="abd">
+      <h3>Experiencia</h3>
+      <ol class="abx">${m.exp.map((e) => `<li><span class="abw">${e.when.replace(" – ", " –<br>")}</span><p class="abn">${org(e)}<span>${e.role}</span></p><p>${e.did}</p>${e.sub ? `<p class="abs">${e.sub}</p>` : ""}</li>`).join("")}</ol>
+      <div class="abg"><div><h3>Formación</h3><p>${m.edu}</p></div><div><h3>Idiomas</h3>${m.langs.map((l) => `<p>${l}</p>`).join("")}</div></div>
+    </div>
+  </dialog>`;
 };
 // En localhost las demos de producción no se dejan incrustar (CSP): se usan los servidores locales si están arrancados.
 const HERE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -233,26 +248,31 @@ const sel = (root, signal, cb) => {
   root.addEventListener("pointerover", (e) => e.target.closest(".dm.live")?.classList.add("used"), { signal });
   let px = 0, py = 0;
   root.addEventListener("pointerdown", (e) => ((px = e.clientX), (py = e.clientY)), { signal });
-  // Panel «Sobre mí»: se abre con el nombre y se cierra con Escape, con un clic fuera o al volver a pulsarlo.
-  const mb = root.querySelector(".mb");
+  // «Sobre mí»: un diálogo modal; se cierra con Escape, con la X o con un clic fuera de la ficha.
   const ab = root.querySelector("#about");
-  const panel = (open) => {
-    if (!mb || !ab || open === !ab.hidden) return;
-    ab.hidden = !open;
-    mb.setAttribute("aria-expanded", open);
-    if (open) ab.querySelector("a, button")?.focus({ preventScroll: true });
+  const toast = root.querySelector(".toast");
+  let tt = 0;
+  const say = (html) => {
+    if (!toast) return;
+    toast.innerHTML = html;
+    toast.hidden = false;
+    clearTimeout(tt);
+    tt = setTimeout(() => (toast.hidden = true), 4500);
   };
+  ab?.addEventListener("click", (e) => (e.target === ab || e.target.closest(".abc")) && ab.close(), { signal });
   root.addEventListener("click", (e) => {
-    if (e.target.closest(".mb")) return panel(ab.hidden);
+    if (e.target.closest(".mb")) return ab?.showModal();
+    // Correo: se copia la dirección (un mailto no hace nada si usas Gmail en el navegador).
     const cp = e.target.closest("[data-copy]");
-    if (cp) {
-      navigator.clipboard?.writeText(cp.dataset.copy).then(() => {
-        cp.textContent = "Copiado ✓";
-        setTimeout(() => (cp.textContent = "Copiar email"), 1800);
-      }, () => {});
+    if (cp && navigator.clipboard) {
+      e.preventDefault();
+      navigator.clipboard.writeText(cp.dataset.copy).then(
+        () => say(`Email copiado: <b>${cp.dataset.copy}</b><a href="${MAIL}">Abrir mi correo</a>`),
+        // Sin permiso para copiar: el email a la vista, fácil de seleccionar, y el enlace al correo.
+        () => say(`Mi email: <b>${cp.dataset.copy}</b><a href="${MAIL}">Abrir mi correo</a>`),
+      );
       return;
     }
-    if (ab && !ab.hidden && !e.target.closest("#about")) return panel(false);
     const v = e.target.closest("[data-vw]");
     if (v) return view(root, v.closest(".vw").dataset.app, v.dataset.vw === "lap");
     const md = e.target.closest("[data-md]");
@@ -264,9 +284,8 @@ const sel = (root, signal, cb) => {
     if (g != null) go(g === "+" ? cur + 1 : g === "-" ? cur - 1 : +g);
   }, { signal });
   addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && ab && !ab.hidden) return panel(false), mb.focus();
-    // Con el panel abierto o escribiendo en un campo, las flechas no cambian de proyecto.
-    if ((ab && !ab.hidden) || e.target.closest?.("input, textarea, select, [contenteditable]")) return;
+    // Con «Sobre mí» abierto o escribiendo en un campo, las flechas no cambian de proyecto.
+    if (ab?.open || e.target.closest?.("input, textarea, select, [contenteditable]")) return;
     if (e.key === "ArrowDown" || e.key === "PageDown") e.preventDefault(), go(cur + 1);
     if (e.key === "ArrowUp" || e.key === "PageUp") e.preventDefault(), go(cur - 1);
   }, { signal });
@@ -286,26 +305,46 @@ const BASE = `&{height:100dvh;overflow:hidden;position:relative;display:grid;gri
 .mb{all:unset;cursor:pointer;display:flex;gap:10px;align-items:baseline;border-radius:999px;padding:.35em .2em .35em 0}
 .mb em{font-style:normal;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:2px;padding:.3em .55em .3em .8em;border-radius:999px;background:color-mix(in srgb,currentColor 12%,transparent);transition:background .25s}
 .mb em svg{width:16px;height:16px;transition:transform .3s}
-.mb:hover em,.mb[aria-expanded="true"] em{background:var(--c);color:var(--ci)}
-.mb[aria-expanded="true"] em svg{transform:rotate(180deg)}
+.mb:hover em{background:var(--c);color:var(--ci)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.ab{position:absolute;z-index:20;top:calc(clamp(14px,2.4vh,26px) + 44px);left:clamp(16px,2.6vw,40px);width:min(620px,calc(100% - 2 * clamp(16px,2.6vw,40px)));max-height:calc(100% - 90px);overflow:auto;border-radius:16px;background:#f4eddd;color:#1b1a17;box-shadow:0 30px 80px -20px #000d,0 0 0 1px #0000001a;animation:abin .35s cubic-bezier(.2,.7,.2,1)}
-.ab[hidden]{display:none}
-@keyframes abin{from{opacity:0;transform:translateY(-8px)}}
-.abi{display:grid;gap:12px;padding:clamp(18px,2.4vh,26px) clamp(18px,2vw,28px)}
-.ab h3{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.6;margin-top:4px}
-.abl{font-size:15.5px;line-height:1.5}
-.abx{display:grid;gap:10px}
-.abx li{display:grid;gap:3px;padding-left:14px;border-left:3px solid var(--c)}
-.abx li p:first-child{display:flex;flex-wrap:wrap;gap:0 .4em;font-size:14.5px}
-.abx li p:first-child span{margin-left:auto;font-size:12.5px;opacity:.65;font-variant-numeric:tabular-nums}
-.abx li p:last-child{font-size:13.5px;line-height:1.45;opacity:.82}
-.abg{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:13.5px}
-.abg h3{margin:0 0 4px}
-.abm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:6px;font-size:13.5px;font-weight:700}
-.abm a,.abm button{padding:.6em 1em;border-radius:999px;text-decoration:none;border:1px solid #1b1a1740;background:none}
+.ab{width:min(1100px,calc(100vw - 48px));max-height:calc(100dvh - 48px);margin:auto;padding:0;border:0;overflow:auto;border-radius:20px;background:#f4eddd;color:#1b1a17;box-shadow:0 40px 120px -20px #000;font:inherit}
+.ab[open]{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);animation:abin .35s cubic-bezier(.2,.7,.2,1)}
+.ab::backdrop{background:#0a0b0eb3;backdrop-filter:blur(6px);animation:abfd .3s}
+@keyframes abin{from{opacity:0;transform:translateY(12px) scale(.98)}}
+@keyframes abfd{from{opacity:0}}
+.abc{all:unset;cursor:pointer;position:absolute;top:14px;right:14px;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#1b1a170f}
+.abc:hover{background:#1b1a171f}.abc svg{width:18px;height:18px}
+.abp{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:clamp(24px,3.4vh,40px) clamp(24px,2.6vw,40px)}
+.abt{display:flex;align-items:center;justify-content:space-between;gap:16px;align-self:stretch;padding-right:28px}
+.abi{flex:none;width:clamp(104px,15vh,140px);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 4px #fffcf4,0 12px 30px -12px #1b1a1780}
+.ab h2{font-family:Anton,"Arial Narrow",sans-serif;font-weight:400;font-size:clamp(34px,4.6vh + 1vw,54px);line-height:.95;text-transform:uppercase;letter-spacing:.01em}
+.ab h2 span{display:block}.ab h2 span:last-of-type{display:inline}
+.ab h2 .dt{font-style:normal;color:var(--c)}
+.abr{font-size:13.5px;font-weight:600;opacity:.65}
+.abl{font-size:14.5px;line-height:1.55;opacity:.88}
+.abm{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px;font-size:13.5px;font-weight:700}
+.abm a{display:inline-flex;align-items:center;gap:.6em;padding:.6em 1em;border-radius:999px;text-decoration:none;border:1px solid #1b1a1740;color:inherit}
 .abm a:first-child{background:var(--c);color:var(--ci);border-color:transparent}
-.abm :focus-visible{outline-color:#1b1a17}
+.abm a span{font-size:11.5px;font-weight:600;opacity:.7}
+.ab :focus-visible{outline:2px solid #1b1a17;outline-offset:2px}
+.abd{display:flex;flex-direction:column;gap:10px;padding:clamp(24px,3.4vh,40px) clamp(22px,2.4vw,36px);background:#1b1a170b;border-left:1px solid #1b1a171a}
+.ab h3{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.55;margin-top:4px}
+.abx{display:grid;gap:2px}
+.abx li{display:grid;grid-template-columns:5.2em 1fr;gap:3px 12px;padding:10px 12px;border-radius:12px}.abx li>p{grid-column:2}.abx .abw{grid-row:1/span 3}
+.abk{margin-top:6px}
+.abx li:first-child{background:#fffcf4;box-shadow:0 1px 0 #1b1a1714}
+.abw{grid-row:span 2;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;opacity:.55;padding-top:.2em;white-space:nowrap}
+.abn{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:15px;min-height:24px}
+.abn span{font-size:13px;font-weight:600;opacity:.6}
+.abo{width:22px;height:22px;margin-right:-3px}
+.abs{margin-top:8px;font-size:13px;line-height:1.5;opacity:.78}
+.abn+p{font-size:13px;line-height:1.5;opacity:.78}
+.abg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px;font-size:13px;line-height:1.45}
+.abg h3{margin:0 0 4px}
+.toast{position:fixed;z-index:30;left:50%;bottom:28px;display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:999px;background:#f4eddd;color:#1b1a17;box-shadow:0 20px 50px -10px #000c;font-size:14px;font-weight:600;transform:translateX(-50%);animation:tin .3s cubic-bezier(.2,.7,.2,1)}
+.toast[hidden]{display:none}
+.toast a{font-weight:700;color:inherit}.toast b{user-select:all}
+@keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
 .ct{display:flex;gap:4px;font-size:13px;font-weight:600;white-space:nowrap}
 .ct a{padding:.55em .9em;border-radius:999px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}.ct svg{width:14px;height:14px;flex:none}
 .ct a:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
