@@ -29,7 +29,7 @@ En `localhost` las demos de producción no se dejan incrustar, así que se usan 
 
 ## Iconos de las apps
 
-Los iconos de `assets/icons` no se cambian a mano. El flujo `Sincronizar iconos` se ejecuta cada día (y a demanda desde Actions): lee el `apple-touch-icon` que publica cada demo, lo reduce a 112 px en WebP y lo sube solo si ha cambiado. `assets/icons/sources.json` guarda de dónde salió cada uno. En local: `npm install --no-save sharp` y `node scripts/sync-icons.mjs`.
+Los iconos de `assets/icons` salen del `apple-touch-icon` que publica cada demo. Si una app cambia de icono, se actualizan a mano con `npm install --no-save sharp` y `node scripts/sync-icons.mjs`: el script lo reduce a 112 px en WebP y solo toca los que han cambiado. `assets/icons/sources.json` guarda de dónde salió cada uno.
 
 ## Despliegue
 
