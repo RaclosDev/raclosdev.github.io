@@ -37,7 +37,7 @@ const D = {
     mail: "raclosdev@gmail.com",
     github: "https://github.com/RaclosDev",
     linkedin: "https://www.linkedin.com/in/carlos-sanz-tomero/",
-    cv: "assets/CV_Carlos_Sanz_Tomero.pdf",
+    cv: "assets/CV_Carlos_Sanz_Tomero.pdf?v=20261217",
   },
   apps: [
     {
